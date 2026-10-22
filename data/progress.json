@@ -1,0 +1,15 @@
+{
+ "topics": {
+  "1.1": {
+   "status": 1,
+   "concepts": {
+    "Preferences & ordinal utility axioms": true,
+    "Consumer equilibrium & utility maximisation": true
+   },
+   "updated": "2026-10-22T10:02:37Z",
+   "note": "Carried over from tracker v1: A1-A5 done (budget, preferences, utility, choice, demand); A6 revealed preference next"
+  }
+ },
+ "settings": {},
+ "updated": "2026-10-22T10:02:37Z"
+}

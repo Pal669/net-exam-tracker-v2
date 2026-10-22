@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NET Exam Tracker v2</title>
+<meta name="description" content="UGC-NET Economics exam-prep tracker built from the Exam Decode: 10 subjects by weight, subtopics in mark-winning order, live projection against the 240 target.">
+<meta name="theme-color" content="#1F3A93">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">UGC-NET Economics · Paper 2 code 01 · Exam prep</div>
+      <h1>NET Exam Tracker v2</h1>
+    </div>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="score" aria-label="Score projection">
+    <div class="score-row" id="stats"></div>
+    <div>
+      <div class="bar" id="bar"><div class="fill" id="barfill" style="width:0%"></div></div>
+      <div class="scale"><span>0</span><span>150</span><span>300</span></div>
+    </div>
+    <div class="p1">
+      <label for="p1">Paper 1 estimate (out of 100):</label>
+      <input id="p1" type="number" min="0" max="100" step="2" inputmode="numeric">
+      <span class="muted" id="p1note"></span>
+    </div>
+    <div class="legend">Projection = Paper 1 estimate + each Paper 2 topic's average marks × the share you can expect at its step
+      (not started 25% = guessing, studying 40%, concepts done 60%, past questions practised 80%, secure 95%), from <span id="nnew"></span> current-pattern papers.</div>
+  </section>
+
+  <details class="score" id="saving">
+    <summary class="steplab" style="cursor:pointer">Saving: <span id="syncShort" class="muted" style="font-weight:400">Loading…</span></summary>
+    <div style="display:grid;gap:10px;font-size:14px">
+      <p style="margin:0">Your progress is kept in <code>data/progress.json</code> in this site's GitHub repository, so every device and the EA Demo workspace see the same steps.
+        To save there from this device, paste a GitHub key once. Without a key, changes stay on this device only.</p>
+      <p style="margin:0" id="keyState"></p>
+      <div class="p1"><label for="keyInput">GitHub key:</label><input id="keyInput" type="password" autocomplete="off" style="width:min(340px,100%)" placeholder="github_pat_…">
+        <button type="button" class="btn" id="keySave">Save key</button><button type="button" class="btn ghost" id="keyForget" hidden>Remove key</button></div>
+      <details><summary style="cursor:pointer">How to make the key (2 minutes, once)</summary>
+        <ol style="margin:6px 0 0;padding-left:20px">
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (signed in as Pal669).</li>
+          <li>Name: NET tracker v2. Expiration: 90 days or later (after the exam).</li>
+          <li>Repository access: Only select repositories → <b>net-exam-tracker-v2</b>.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Nothing else.</li>
+          <li>Generate, copy the key, paste it above, Save key. Repeat on your phone if you use it there.</li>
+        </ol>
+        <p class="legend" style="margin:6px 0 0">The key stays in this browser only. It can change nothing except this one repository.</p></details>
+      <p class="legend" style="margin:0" id="syncStatus"></p>
+    </div>
+  </details>
+
+  <section class="next" id="next" aria-label="Next topic"></section>
+
+  <div class="controls" aria-label="Filters">
+    <select id="fUnit" aria-label="Filter by subject"><option value="">All subjects</option></select>
+    <select id="fStatus" aria-label="Filter by status">
+      <option value="">All subtopics</option><option value="todo">Not secure yet</option><option value="started">In progress</option><option value="secure">Secure</option>
+    </select>
+    <input id="fText" type="search" placeholder="Search subtopic or concept" aria-label="Search">
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tb-subjects" data-tab="subjects" aria-selected="true">By subject</button>
+    <button type="button" role="tab" id="tb-priority" data-tab="priority" aria-selected="false">Priority order</button>
+  </nav>
+
+  <section id="tab-subjects" role="tabpanel" aria-labelledby="tb-subjects" style="display:grid;gap:12px">
+    <p class="legend" style="margin:0">The 10 subjects of Paper 2 plus the history-of-thought block, heaviest first. Open a subject to see its subtopics in the order that wins marks, then open a subtopic for its concepts and past questions.</p>
+    <div id="subjects" style="display:grid;gap:10px"></div>
+  </section>
+
+  <section id="tab-priority" role="tabpanel" aria-labelledby="tb-priority" style="display:grid;gap:18px" hidden>
+    <section aria-label="Pace" class="score" id="pace"></section>
+    <div id="queue" style="display:grid;gap:22px"></div>
+    <div style="display:grid;gap:10px">
+      <h2>Subjects at a glance</h2>
+      <div class="subj"><table>
+        <thead><tr><th>Subject</th><th class="n">Avg marks /200</th><th class="n">Share</th><th class="n">Target at 80%</th><th class="n">Projected now</th><th>Progress to target</th><th class="n">Secure</th></tr></thead>
+        <tbody id="subjBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <p class="legend" id="foot"></p>
+  <p class="legend">Version 2 of the NET tracker. Version 1: <a href="https://pal669.github.io/net-prep-tracker/">pal669.github.io/net-prep-tracker</a>.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
