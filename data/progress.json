@@ -8,8 +8,16 @@
    },
    "updated": "2026-10-22T10:02:37Z",
    "note": "Carried over from tracker v1: A1-A5 done (budget, preferences, utility, choice, demand); A6 revealed preference next"
+  },
+  "2.6": {
+   "status": 1,
+   "concepts": {
+    "Liquidity preference, liquidity trap & interest theories": true
+   },
+   "updated": "2026-11-26T10:55:23Z",
+   "note": "Macro Core B2 closed 2026-11-26: all NET + 10 tough MCQs done"
   }
  },
  "settings": {},
- "updated": "2026-10-22T10:02:37Z"
+ "updated": "2026-11-26T10:55:23Z"
 }
