@@ -16,8 +16,14 @@
    },
    "updated": "2026-11-26T10:55:23Z",
    "note": "Macro Core B2 closed 2026-11-26: all NET + 10 tough MCQs done"
+  },
+  "2.8": {
+   "status": 1,
+   "concepts": {},
+   "updated": "2026-11-26T10:55:36Z",
+   "note": "LM done (B2, 2026-11-26); IS done (B1); IS-LM together = B3 next"
   }
  },
  "settings": {},
- "updated": "2026-11-26T10:55:23Z"
+ "updated": "2026-11-26T10:55:36Z"
 }
