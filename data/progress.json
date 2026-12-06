@@ -18,12 +18,14 @@
    "note": "Macro Core B2 closed 2026-11-26: all NET + 10 tough MCQs done"
   },
   "2.8": {
-   "status": 1,
-   "concepts": {},
-   "updated": "2026-11-26T10:55:36Z",
-   "note": "LM done (B2, 2026-11-26); IS done (B1); IS-LM together = B3 next"
+   "status": 3,
+   "concepts": {
+    "IS-LM (equilibrium, slopes, policy effectiveness)": true
+   },
+   "updated": "2026-12-06T07:56:17Z",
+   "note": "Macro Core B3 (IS-LM together) + B4 (policy in IS-LM) closed 2026-12-06: all NET done (B4: 37/38, 28 right first try); Finals + Revision Notes built"
   }
  },
  "settings": {},
- "updated": "2026-11-26T10:55:36Z"
+ "updated": "2026-12-06T07:56:17Z"
 }
